@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Message</title>
+</head>
+<body>
+  <h2>Add Message</h2>
+  <form action="/add" method="POST">
+    <label>
+      Name:
+      <input type="text" name="name" required />
+    </label>
+    <br /><br />
+    <label>
+      Message:
+      <input type="text" name="message" required />
+    </label>
+    <br /><br />
+    <button type="submit">Send</button>
+  </form>
+
+  <hr />
+  <h2>Messages</h2>
+  <button onclick="fetchMessages()">Load Messages</button>
+  <ul id="messagesList"></ul>
+
+  <script>
+    function fetchMessages() {
+      fetch('/messages')
+        .then(response => response.json())
+        .then(data => {
+          const list = document.getElementById('messagesList');
+          list.innerHTML = '';
+          data.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = `${item.name}: ${item.message}`;
+            list.appendChild(li);
+          });
+        })
+        .catch(error => {
+          alert('Error fetching messages');
+          console.error(error);
+        });
+    }
+  </script>
+</body>
+</html>
